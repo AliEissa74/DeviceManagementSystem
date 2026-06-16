@@ -1,0 +1,31 @@
+﻿@{
+    ViewBag.Title = "Home";
+}
+
+<main>
+    @*<section class="row" aria-labelledby="aspnetTitle">
+        <h1 id="title">Device Management System</h1>
+        <p>Manage devices, categories and properties.</p>
+    </section>*@
+
+    <div class="row">
+        <section class="col-md-4" aria-labelledby="devicesTitle">
+            <h2 id="devicesTitle">Devices</h2>
+            <p>
+                create, Delete or update existing device details.
+            </p>
+            <p>
+                <a class="btn btn-outline-dark" href="@Url.Action("Index", "Device")">Manage Devices &raquo;</a>
+            </p>
+        </section>
+        <section class="col-md-4" aria-labelledby="categoriesTitle">
+            <h2 id="categoriesTitle">Categories</h2>
+            <p>
+                 preview system categories.
+            </p>
+            <p>
+                <a class="btn btn-outline-dark" href="@Url.Action("Index", "Category")">Preview Categories &raquo;</a>
+            </p>
+        </section>
+    </div>
+</main>

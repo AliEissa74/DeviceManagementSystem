@@ -1,0 +1,81 @@
+﻿@model DeviceManagementWeb.ViewModels.DeviceVM
+
+@{
+    ViewBag.Title = "Edit Device";
+}
+
+<div class="container mt-3">
+    <div class="row justify-content-center">
+        <div class="col-md-10 col-lg-8">
+            <div class="card shadow border-0 rounded-3">
+
+                <div class="card-header bg-secondary bg-gradient py-3 text-center rounded-top">
+                    <h2 class="text-white mb-0 fs-4 fw-bold">Edit Device</h2>
+                </div>
+
+                <div class="card-body p-4">
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.HiddenFor(model => model.Id)
+
+                        <div class="row mb-2">
+                            <div class="col-md-6 mb-3 mb-md-0">
+                                @Html.LabelFor(x => x.DeviceName, new { @class = "form-label fw-semibold text-muted fs-6 mb-2" })
+                                @Html.TextBoxFor(x => x.DeviceName, new { @class = "form-control form-control-lg fs-6" })
+                            </div>
+
+                            <div class="col-md-6">
+                                @Html.LabelFor(x => x.CategoryId, new { @class = "form-label fw-semibold text-muted fs-6 mb-2" })
+                                @Html.DropDownListFor(x => x.CategoryId, new SelectList(ViewBag.Categories, "Id", "Name"), "Select Category", new { id = "CategoryId", @class = "form-select form-select-lg fs-6" })
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6 mb-3 mb-md-0">
+                                @Html.LabelFor(x => x.SerialNumber, new { @class = "form-label fw-semibold text-muted fs-6 mb-2" })
+                                @Html.TextBoxFor(x => x.SerialNumber, new { @class = "form-control form-control-lg fs-6" })
+                            </div>
+
+                            <div class="col-md-6">
+                                @Html.LabelFor(x => x.AcquisitionDate, new { @class = "form-label fw-semibold text-muted fs-6 mb-2" })
+                                @Html.TextBoxFor(x => x.AcquisitionDate, "{0:yyyy-MM-dd}", new { type = "date", @class = "form-control form-control-lg fs-6" })
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            @Html.LabelFor(x => x.Memo, new { @class = "form-label fw-semibold text-muted fs-6 mb-2" })
+                            @Html.TextAreaFor(x => x.Memo, new { @class = "form-control", rows = "3" })
+                        </div>
+
+                        <div id="properties-section" class="bg-light rounded p-2 mb-2">
+                            <h3 class="fs-5 fw-bold text-secondary border-bottom pb-2 mb-2">Device Properties</h3>
+
+                            <div class="row">
+                                @if (Model.Properties != null && Model.Properties.Count > 0)
+                                {
+                                    for (int i = 0; i < Model.Properties.Count; i++)
+                                    {
+                                        <div class="col-md-6 mb-3">
+                                            @Html.HiddenFor(m => m.Properties[i].PropertyItemId)
+
+                                            <label class="form-label fw-semibold text-secondary fs-6 mb-2">@Model.Properties[i].PropertyName</label>
+                                            @Html.TextBoxFor(m => m.Properties[i].Value, new { @class = "form-control form-control-lg fs-6" })
+                                        </div>
+                                    }
+                                }
+                            </div>
+                        </div>
+
+                        <div class="text-end pt-1">
+                            <button type="submit" class="btn btn-primary btn-lg fs-6 px-5 fw-semibold shadow-sm">
+                                Save Changes
+                            </button>
+                        </div>
+                    }
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,28 @@
+﻿@model IEnumerable<DeviceManagement.DataAccess.Models.PropertyItem>
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Properties</h2>
+
+
+<table class="table">
+
+    <tr>
+        <th>Description</th>
+    </tr>
+
+
+    @foreach (var item in Model)
+    {
+        <tr>
+
+            <td>
+                @item.PropertyDescription
+            </td>
+
+        </tr>
+    }
+
+</table>
+

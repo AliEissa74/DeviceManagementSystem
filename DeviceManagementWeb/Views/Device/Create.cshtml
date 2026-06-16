@@ -1,0 +1,103 @@
+﻿@model DeviceManagementWeb.ViewModels.DeviceVM
+
+@{
+    ViewBag.Title = "Create Device";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow border-0 rounded-3">
+                
+                <div class="card-header bg-secondary bg-gradient py-3 text-center rounded-top">
+                    <h2 class="text-white mb-0 fs-4 fw-bold">Create New Device</h2>
+                </div>
+
+                <div class="card-body p-4">
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <div class="row">
+                            <div class="mb-3 col-md-6">
+                                @Html.LabelFor(x => x.DeviceName, new { @class = "form-label fw-semibold text-muted fs-6" })
+                                @Html.TextBoxFor(x => x.DeviceName, new { @class = "form-control placeholder-sm", placeholder = "Enter device name" })
+                                @Html.ValidationMessageFor(x => x.DeviceName, "", new { @class = "text-danger small mt-1 d-block" })
+                            </div>
+
+                            <div class="mb-3 col-md-6">
+                                @Html.LabelFor(x => x.CategoryId, new { @class = "form-label fw-semibold text-muted fs-6" })
+                                @Html.DropDownListFor(
+                                    x => x.CategoryId,
+                                    new SelectList(ViewBag.Categories, "Id", "Name"),
+                                    "Select Category",
+                                    new { id = "CategoryId", @class = "form-select" })
+                                @Html.ValidationMessageFor(x => x.CategoryId, "", new { @class = "text-danger small mt-1 d-block" })
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="mb-3 col-md-6">
+                                @Html.LabelFor(x => x.SerialNumber, new { @class = "form-label fw-semibold text-muted fs-6" })
+                                @Html.TextBoxFor(x => x.SerialNumber, new { @class = "form-control placeholder-sm", placeholder = "e.g., SN-10293" })
+                                @Html.ValidationMessageFor(x => x.SerialNumber, "", new { @class = "text-danger small mt-1 d-block" })
+                            </div>
+
+                            <div class="mb-3 col-md-6">
+                                @Html.LabelFor(x => x.AcquisitionDate, new { @class = "form-label fw-semibold text-muted fs-6" })
+                                @Html.TextBoxFor(
+                                    x => x.AcquisitionDate,
+                                    "{0:yyyy-MM-dd}",
+                                    new { type = "date", @class = "form-control" })
+                                @Html.ValidationMessageFor(x => x.AcquisitionDate, "", new { @class = "text-danger small mt-1 d-block" })
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            @Html.LabelFor(x => x.Memo, new { @class = "form-label fw-semibold text-muted fs-6" })
+                            @Html.TextAreaFor(x => x.Memo, new { @class = "form-control", rows = "3", placeholder = "Add optional device descriptions or notes here..." })
+                            @Html.ValidationMessageFor(x => x.Memo, "", new { @class = "text-danger small mt-1 d-block" })
+                        </div>
+
+                        <div id="properties" class="row bg-light rounded px-2 pt-3 mb-4 mx-0">
+                            </div>
+
+                        <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                            <a href="@Url.Action("Index", "Device")" class="btn btn-outline-secondary px-4">
+                                <i class="bi bi-arrow-left-short"></i> Back to List
+                            </a>
+                            <button type="submit" class="btn btn-primary px-5 fw-semibold shadow-sm">
+                                <i class="bi bi-check-circle me-1"></i> Create Device
+                            </button>
+                        </div>
+
+                        <script src="~/Scripts/jquery-3.7.0.min.js"></script>
+                        <script>
+                            $("#CategoryId").change(function () {
+                                var categoryId = $(this).val();
+                                $("#properties").empty();
+
+                                $.getJSON(
+                                    "/Device/GetProperties",
+                                    { categoryId: categoryId },
+                                    function (data) {
+                                        $.each(data, function (i, item) {
+                                            var html = `
+                                                <div class="mb-3 col-md-6">
+                                                    <label class="form-label fw-semibold text-secondary small">${item.PropertyDescription}</label>
+                                                    <input type="text" class="form-control" name="Properties[${i}].Value" placeholder="Enter specification" />
+                                                    <input type="hidden" name="Properties[${i}].PropertyItemId" value="${item.Id}"/>
+                                                </div>
+                                            `;
+                                            $("#properties").append(html);
+                                        });
+                                    });
+                            });
+                        </script>
+                    }
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
